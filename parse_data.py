@@ -1,4 +1,6 @@
 import csv
+import subprocess
+import io
 
 class Test:
     def __init__(self, number: int, description: str):
@@ -43,13 +45,18 @@ def find_category_in_data(name: str, data: list[Category]) -> int:
             return index
     return -1 
 
-data = [] # List of Category objects
+def parse_data(program_name: str):
+    data = [] # List of Category objects
+    process = subprocess.Popen(['HVSensorTest.exe'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    stdout, stderr = process.communicate()
 
-# Define the CSV filename
-csv_filename = "data.csv"
+    if stderr:
+        print("Error:", stderr.decode())
 
-with open(csv_filename, mode="r", encoding="utf-8") as file:
-    csv_reader = csv.DictReader(file)  # Reads as a dictionary
+    stdout_str = stdout.decode()
+    stdout_file = io.StringIO(stdout_str)
+
+    csv_reader = csv.DictReader(stdout_file) # Rows are dictionaries
     for row in csv_reader:
         log_type, timestamp, category_name, number, test_description, fail_message = row.values()
 
@@ -61,3 +68,26 @@ with open(csv_filename, mode="r", encoding="utf-8") as file:
             category = data[index]
 
         category.add_test(log_type, number, timestamp, test_description, fail_message)
+            
+    # Final test statistics
+    stats = {
+        "failed": False,
+        "number_tests": 0,
+        "number_passed": 0,
+        "percentage_passed": 0,
+        "number_failed": 0,
+        "percentage_failed": 0,
+    }
+
+    for category in data:
+        if category.failed:
+            stats["number_failed"] = stats["number_failed"] + 1
+            stats["failed"] = True
+        else:
+            stats["number_passed"] = stats["number_passed"] + 1
+
+    stats["number_tests"] = len(data)
+    stats["percentage_passed"] = round((stats["number_passed"] / len(data)) * 100, 1)
+    stats["percentage_failed"] = 100 - stats["percentage_passed"]
+    
+    return data, stats
