@@ -1,3 +1,4 @@
-report.html
+*.html
+!template.html
 __pycache__
 *.exe
