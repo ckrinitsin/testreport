@@ -1,9 +1,9 @@
 from parse_data import parse_data
 from jinja2 import Environment, FileSystemLoader
-import argparse
-import sys
+from argparse import ArgumentParser
+from sys import argv
 
-parser = argparse.ArgumentParser(prog=sys.argv[0])
+parser = ArgumentParser(prog=argv[0])
 parser.add_argument('input_path', help="input to parse")
 parser.add_argument('-o', '--out', help="output file (default: report.html)", default="report.html")
 parser.add_argument('-c', '--csv', help="Flag: the input file is a csv and NOT an executable", action='store_true')
