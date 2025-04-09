@@ -31,7 +31,13 @@ The description for the specific log, which belongs to the testcase. The log des
 
 # Example
 
-Input:
+<table>
+<tr>
+<th> Input </th>
+<th> Output </th>
+</tr>
+<tr>
+<td>
 
 ```
 log_type,timestamp,category,number,test_description,fail_description
@@ -41,5 +47,11 @@ INFO,"115 ms","category_2",2,"description_3","description_2_2"
 SUCCESS,"120 ms","category_2",2,"description_4","description_2_3"
 ```
 
-Output:
+</td>
+<td>
+
 ![output](example/example_output.png)
+
+</td>
+</tr>
+</table>
