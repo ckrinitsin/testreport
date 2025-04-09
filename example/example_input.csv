@@ -1,0 +1,5 @@
+log_type,timestamp,category,number,test_description,fail_description
+SUCCESS,"100 ms","category_1",1,"description_1",""
+FAIL,"110 ms","category_2",1,"description_2","description_2_1"
+INFO,"115 ms","category_2",2,"description_3","description_2_2"
+SUCCESS,"120 ms","category_2",2,"description_4","description_2_3"
