@@ -6,7 +6,7 @@ This is a python script, which creates an html test report out of a csv file.
 
 Execute the program like this:
 ```
-usage: .\create_report.py [-h] [-o output] [-c] input_path
+.\create_report.py [-h] [-o output] [-c] input_path
 ```
 The `input_path` points either to a executable, which outputs the csv to stdout, or to a csv (if the `-c` flag is set).
 
