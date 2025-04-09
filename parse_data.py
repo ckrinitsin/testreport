@@ -45,9 +45,9 @@ def find_category_in_data(name: str, data: list[Category]) -> int:
             return index
     return -1 
 
-def parse_data(program_name: str):
+def parse_data(program_path: str):
     data = [] # List of Category objects
-    process = subprocess.Popen(['HVSensorTest.exe'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    process = subprocess.Popen([program_path], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout, stderr = process.communicate()
 
     if stderr:

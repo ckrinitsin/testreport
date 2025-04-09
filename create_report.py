@@ -1,9 +1,10 @@
 from parse_data import parse_data
 from jinja2 import Environment, FileSystemLoader
 import argparse
+import sys
 
-parser = argparse.ArgumentParser(prog='test_report_manager')
-parser.add_argument('executable', help="executable to parse")
+parser = argparse.ArgumentParser(prog=sys.argv[0])
+parser.add_argument('exe_path', help="executable to parse")
 parser.add_argument('-o', '--out', help="output file (default: report.html)", default="report.html")
 args = parser.parse_args()
 
