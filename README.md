@@ -10,8 +10,7 @@ usage: .\create_report.py [-h] [-o output] [-c] input_path
 ```
 The `input_path` points either to a executable, which outputs the csv to stdout, or to a csv (if the `-c` flag is set).
 
-> [!warning]
-> The program does not test for invalid inputs, the behaviour for these is undefined.
+The program does not test for invalid inputs, the behaviour for these is undefined.
 
 # CSV-Format
  
